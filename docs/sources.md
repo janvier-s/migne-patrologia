@@ -74,3 +74,19 @@ Possible data note: quote #485 (`PL.23.327`) matched a scan page headed *De viri
   paragraph numbering "1. 1." (chapter. section); no Migne columns. Augustine citations (54:1:1) map to this directly.
 - Pilot composition (67): Irenaeus 10, Augustine ~14 (Letters 6, Handbook 3, Tractates, Holy Virginity...), Dionysius of Corinth 4
   (via Eusebius HE), creeds/councils ~11, then singletons.
+
+## Migne project log (2026-12-21)
+- Volume table (`scripts/volumes.py` -> `docs/volume-table.json`): 183/221 PL volumes have an open archive.org candidate;
+  38 not found by title search (incl. 6, 9, 13, 17, 18, 22, 24, 26-36, ...). Archive `volume` metadata is unreliable
+  (e.g. patrologiaecurs240unkngoog is not PL 26): verify each volume from its page headers (TOMUS ...).
+- Download per volume: official file endpoint, no throttling (unlike reader page URLs):
+  `https://archive.org/download/<id>/<id>_jp2.zip` (~300 MB, processed JP2, ~506 leaves at 1942x3011 for PL 44) and
+  `<id>_djvu.txt`. PL 44 = `patrologiaecur44mign`, header "TOMUS XLIV", stored in `~/Data/24.01-migne-patrologia/archive-items/PL44/`.
+- Archive's own OCR (djvu.txt) is badly garbled ("aniiiia in liomiiie") and has no page separators -> do not use for locating.
+- Kraken (7.1.1, `~/.venvs/ocr/bin/kraken`): ~27 s/page on CPU (16 s baseline segmentation + 11 s recognition for ~118 lines);
+  `-d mps` and `-B` batch size do not help. Parallelise by process (8 cores). ALTO (`-a`) gives line boxes + word confidence (WC).
+- Layout: PL leaf = two columns side by side, header line = left column no. | running title | right column no.
+  Default reading order interleaves columns line by line -> reorder from ALTO coordinates (`scripts/ocrlib.py`).
+- The Greek model hallucinates Greek letters on Latin small-caps headers and returns empty text for the corner digits.
+  Corner crops fed to the segmenter find no lines (tiny images); read header numbers via the page ALTO's corner line boxes instead.
+- Column numbers: infer by voting across leaves (leaf k carries columns 2k+d, 2k+d+1): `ocrlib.infer_columns`.
