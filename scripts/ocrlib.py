@@ -31,12 +31,12 @@ def parse_alto(xml: str) -> tuple[int, int, list[Line]]:
     return int(page.get("WIDTH")), int(page.get("HEIGHT")), lines
 
 
-def order_columns(lines: list[Line], page_w: int, page_h: int) -> dict[str, list[Line]]:
+def order_columns(lines: list[Line], page_w: int, page_h: int, header_band: float = HEADER_BAND) -> dict[str, list[Line]]:
     out = {"header": [], "left": [], "right": [], "full": []}
     for l in lines:
         if not l.text.strip():
             continue
-        if l.y < HEADER_BAND * page_h:
+        if l.y < header_band * page_h:
             out["header"].append(l)
         elif l.w > FULL_WIDTH * page_w:
             out["full"].append(l)
