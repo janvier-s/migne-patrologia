@@ -104,3 +104,4 @@ Possible data note: quote #485 (`PL.23.327`) matched a scan page headed *De viri
 - Check against the hand-verified data: quote #509 (`PL.44.653`, Contra Julianum) is found at leaf 333, lines 49-50 of the RIGHT
   column = col 654, not 653. Either the recorded ref is one column off or cites the leaf's first column. For the accuracy review.
 - Disk: see `du` of `~/Data/24.01-migne-patrologia/`; the jp2 zip is re-downloadable (`archive.org/download/<id>/<id>_jp2.zip`).
+- ALTO files for PL44 are archived as ocr/PL44/alto.tar.gz (extract to re-run assemble.py).
