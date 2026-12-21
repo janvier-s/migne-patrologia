@@ -33,3 +33,4 @@ Dated findings and results. Reference material (sources, models, benchmarks) is 
 - Disk: see `du` of `~/Data/24.01-migne-patrologia/`; the jp2 zip is re-downloadable (`archive.org/download/<id>/<id>_jp2.zip`).
 - ALTO files for PL44 are archived as ocr/PL44/alto.tar.gz (extract to re-run assemble.py).
 - 2026-12-21: fine-tune done. Path/png set failed at inference (0.59 leaf 333); ALTO-polygon set gives 0.955 (base 0.802), leaf 400 0.922 (0.841). Details in sources.md.
+- 2026-12-21: resumed fine-tune to epoch 6: leaf 333 0.959, leaf 400 0.951. Promoted as pl44_polytonic_ft.

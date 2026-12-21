@@ -77,9 +77,9 @@ Possible data note: quote #485 (`PL.23.327`) matched a scan page headed *De viri
 
 ## Fine-tuned model: PL 44 Latin print (2026-12-21)
 - Model: `~/Data/24.01-migne-patrologia/models/pl44_polytonic_ft.safetensors` (checkpoints `models/pl44alto/`), use with `kraken ... segment -bl ocr -m <path>`.
-- Recipe: start from acdc_tau090, `ketos -d cpu --workers 4 train -f alto -i <base> --resize union -r 1e-4 --schedule constant -B 8 -q early`; data = 4,666 train / 264 val lines (leaves 100-199; 4,530 Vision=Tesseract agreed + 400 DeepSeek-transcribed), built by `build_dataset.py` then `build_alto_dataset.py`. Epoch 2 (val char acc 98.6%), ~14 min/epoch on CPU.
-- Word agreement vs DeepSeek text (`scripts/eval_leaf.py`): leaf 333 0.955 (base 0.802), leaf 400 0.922 (0.841); trained-on leaves 100/200: 0.930/0.969 (0.797/0.841).
+- Recipe: start from acdc_tau090, `ketos -d cpu --workers 4 train -f alto -i <base> --resize union -r 1e-4 --schedule constant -B 8 -q early`; data = 4,666 train / 264 val lines (leaves 100-199; 4,530 Vision=Tesseract agreed + 400 DeepSeek-transcribed), built by `build_dataset.py` then `build_alto_dataset.py`. Resumed to epoch 6 (val char acc 98.9%; checkpoints in `models/pl44alto2/`), ~14 min/epoch on CPU.
+- Word agreement vs DeepSeek text (`scripts/eval_leaf.py`): leaf 333 0.959 (base 0.802), leaf 400 0.951 (0.841); trained-on leaves 100/200: 0.930/0.969 (0.797/0.841).
 - Pitfall: training on `-f path` rectangle crops reached 97% val but scored 0.59 on leaf 333 (inference uses baseline polygons). Always train from ALTO with Kraken's polygons.
-- Not tested: Greek retention (no Greek-bearing test leaf available); the base model may have lost Greek capacity on a Latin-only set.
+- Not tested: Greek retention (PL44 has no real Greek; the base model's 'Greek' hits were Latin misread); the base model may have lost Greek capacity on a Latin-only set.
 
 Project log (volume table, PL 44 run, results): [log.md](log.md).
