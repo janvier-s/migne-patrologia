@@ -90,3 +90,17 @@ Possible data note: quote #485 (`PL.23.327`) matched a scan page headed *De viri
 - The Greek model hallucinates Greek letters on Latin small-caps headers and returns empty text for the corner digits.
   Corner crops fed to the segmenter find no lines (tiny images); read header numbers via the page ALTO's corner line boxes instead.
 - Column numbers: infer by voting across leaves (leaf k carries columns 2k+d, 2k+d+1): `ocrlib.infer_columns`.
+
+## PL 44 end-to-end result (2026-12-21)
+- 508 leaves OCR'd with the Greek polytonic model (zenodo 22232480), 4 parallel workers, ~2 h, 0 failures
+  (`scripts/ocr_volume.py`). Mean line confidence 0.94. Assembled with `scripts/assemble.py` into
+  `~/Data/24.01-migne-patrologia/ocr/PL44/assembled/{pages.jsonl,column_index.json}`: 507/508 leaves get Migne column numbers
+  (leaf 0 = cover). Numbering offsets: leaf k -> columns (2k-9, 2k-8) early, (2k-13, 2k-12) after a gap (unnumbered inserts),
+  and a short run of 7 leaves at the end with a different offset (not yet examined: probably indexes).
+- Column numbers: Kraken models cannot read the corner numerals; Tesseract (`--psm 7`, digits whitelist) on the tight corner crop gets
+  ~60% exact, voting across leaves (`ocrlib.infer_columns`) fixed 12/12 test leaves; leaf 333 header checked by eye: 653 | LIBER PRIMUS | 654.
+- Text quality: usable for locating, not for transcription: character errors such as "Raptismatis", "nonnlli", "scd" (CER est. 5-8%).
+  Next lever: fine-tune on corrected PL lines.
+- Check against the hand-verified data: quote #509 (`PL.44.653`, Contra Julianum) is found at leaf 333, lines 49-50 of the RIGHT
+  column = col 654, not 653. Either the recorded ref is one column off or cites the leaf's first column. For the accuracy review.
+- Disk: see `du` of `~/Data/24.01-migne-patrologia/`; the jp2 zip is re-downloadable (`archive.org/download/<id>/<id>_jp2.zip`).
