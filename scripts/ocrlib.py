@@ -78,6 +78,7 @@ def infer_columns(obs: dict, leaves, window: int = 12, min_votes: int = 3) -> di
 
 CORNER_ZONE = 450      # px from the page edge where a column number may sit
 CORNER_MAX_W = 130     # column numbers are narrow
+CORNER_MAX_CHARS = 5   # empty (Greek base model) or a short misread numeral (fine-tuned model)
 CORNER_BAND = 0.10     # and in the top 10%
 HEADER_TOL = 35        # px a header line may stray from the (tilted) row between the two corner boxes
 
@@ -86,7 +87,7 @@ def corner_boxes(lines: list[Line], page_w: int, page_h: int):
     """The (left, right) empty narrow lines in the top corners: Migne's column numbers, unread by text models."""
     def pick(cands):
         return min(cands, key=lambda l: l.y) if cands else None
-    top = [l for l in lines if not l.text.strip() and l.w <= CORNER_MAX_W and l.y < CORNER_BAND * page_h]
+    top = [l for l in lines if len(l.text.strip()) <= CORNER_MAX_CHARS and l.w <= CORNER_MAX_W and l.y < CORNER_BAND * page_h]
     left = pick([l for l in top if l.x < CORNER_ZONE])
     right = pick([l for l in top if l.x + l.w > page_w - CORNER_ZONE])
     return left, right
