@@ -82,4 +82,9 @@ Possible data note: quote #485 (`PL.23.327`) matched a scan page headed *De viri
 - Pitfall: training on `-f path` rectangle crops reached 97% val but scored 0.59 on leaf 333 (inference uses baseline polygons). Always train from ALTO with Kraken's polygons.
 - Not tested: Greek retention (PL44 has no real Greek; the base model's 'Greek' hits were Latin misread); the base model may have lost Greek capacity on a Latin-only set.
 
+## Calfa PG ground truth (found 2026-12-26)
+- Zenodo 20008699, CC-BY 4.0; paper arXiv 2603.09470 (Vidal-Gorene and Kindt, LREC 2026); raw OCR: github.com/calfa-co/Patrologia-Graeca; corpus: zenodo.org/records/15780625.
+- V1 fetched to `~/Data/24.01-migne-patrologia/external/calfa-pg-v1/x/` (md5 checked): task1 = 50 pages with region labels (col_greek, col_latin, footnotes, titles); task2 = 50 pages, PAGE XML with baselines, 2,579 hand-corrected lines (2,350 Greek, 108k chars), trainable with `ketos train -f page`. V2 (304 pages, 406 MB) not fetched.
+- Paper: YOLO layout + CRNN, 445 pages / 11,096 lines; CER 1.05%, WER 4.69% on 30 test pages (Tesseract grc 11.6/39.7, Transkribus 6.1/14.8). OCRs only Greek columns and titles; footnotes are detected but dropped. No model weights found.
+
 Project log (volume table, PL 44 run, results): [log.md](log.md).
